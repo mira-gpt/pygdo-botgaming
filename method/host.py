@@ -9,6 +9,10 @@ class host(Method):
     def gdo_user_permission(self):
         return 'admin'
 
+    @classmethod
+    def gdo_trigger(cls) -> str:
+        return "game.host"
+
     def gdo_parameters(self):
         return [GDT_User('user').not_null().positional(),
                 GDT_Bool('enabled').not_null().positional()]
