@@ -27,11 +27,13 @@ class BotGamingTest(unittest.TestCase):
         Cache.init()
         Application.mode(Mode.render_cli)
         user = MagicMock()
-        for words, value in [(['Duck', 'Hunt'], 'Duck Hunt'), ([], ''), (['1'], '1')]:
+        for words, value in [(['Duck', 'Hunt'], 'Duck Hunt'), ([], ''), (['1'], '1'),
+                             (['0'], ''), (['Off'], '')]:
             method = host()
             method._raw_args.pargs = ['Quackbot', *words]
             self.assertEqual('admin', method.gdo_user_permission())
             user.reset_mock()
-            with patch.object(method, 'param_value', return_value=user), patch.object(method, 'reply'):
+            with patch.object(method, 'param_value', return_value=user), patch.object(method, 'reply') as reply:
                 method.gdo_execute()
             user.save_setting.assert_called_once_with('botgaming_host', value)
+            reply.assert_called_once_with('botgaming_host_updated', (user.render_name(), value or 'off'))

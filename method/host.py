@@ -20,6 +20,8 @@ class host(Method):
     def gdo_execute(self):
         user = self.param_value('user')
         game = ' '.join((self.param_val('game') or '').split())
+        if game.casefold() in ('off', '0'):
+            game = ''
         if len(game) > 120 or any(ord(char) < 32 or 127 <= ord(char) <= 159 for char in game):
             return self.err('botgaming_invalid_game')
         user.save_setting('botgaming_host', game)
