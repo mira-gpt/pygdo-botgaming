@@ -1,5 +1,5 @@
 from gdo.base.GDO_Module import GDO_Module
-from gdo.core.GDT_Bool import GDT_Bool
+from gdo.core.GDT_String import GDT_String
 
 
 class module_botgaming(GDO_Module):
@@ -9,9 +9,14 @@ class module_botgaming(GDO_Module):
         return ['mira']
 
     def gdo_user_config(self):
-        return [GDT_Bool('botgaming_host').not_null().initial('0').hidden()]
+        return [GDT_String('botgaming_host').maxlen(120).hidden()]
+
+    @classmethod
+    def is_game_host(cls, user):
+        return bool(cls.game_host_name(user))
 
     @staticmethod
-    def is_game_host(user):
-        return bool(user and user.is_persisted() and
-                    user.get_setting_value('botgaming_host'))
+    def game_host_name(user):
+        if not user or not user.is_persisted():
+            return ''
+        return (user.get_setting_val('botgaming_host') or '').strip()

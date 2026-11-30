@@ -1,3 +1,4 @@
 mt_botgaming_host = "Game host"
 md_botgaming_host = "Enable or disable immediate agent routing for a game-host user."
 botgaming_host_updated = "Game host routing for %s: %s."
+botgaming_invalid_game = "Use a game name of at most 120 characters without control characters."

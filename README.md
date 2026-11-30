@@ -4,9 +4,12 @@ An opt-in registry for game-host connector users. When installed with a
 compatible Mira module, inbound messages from registered hosts wake the agent
 through its ordinary chat path without requiring its name to appear.
 
-An administrator can enable or disable a host with
-`$botgaming.host <user{server}> <1|0>`. The registry stores a flag on the
-specific connector user, not a global nickname. Choose hosts carefully:
+An administrator can mark a host with `$game.host <user{server}> [game name]`,
+for example `$game.host Quackbot duckhunt`. A triggering host adds
+`--gamehost=1` and, if named, `--the-game=duckhunt` to the routed chat header.
+Spaces in a game name are supported. Omit the name to clear the host marking.
+The registry stores the game name on the specific connector user,
+not a global nickname. Choose hosts carefully:
 some IRC networks do not guarantee that a nickname identifies one person.
 Existing channel and private-message opt-ins remain in force. Messages from
 other users are unchanged; Mira's existing Shadowlamb private-message path

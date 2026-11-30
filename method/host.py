@@ -1,5 +1,5 @@
 from gdo.base.Method import Method
-from gdo.core.GDT_Bool import GDT_Bool
+from gdo.core.GDT_RestOfText import GDT_RestOfText
 from gdo.core.GDT_User import GDT_User
 
 
@@ -15,10 +15,12 @@ class host(Method):
 
     def gdo_parameters(self):
         return [GDT_User('user').not_null().positional(),
-                GDT_Bool('enabled').not_null().positional()]
+                GDT_RestOfText('game')]
 
     def gdo_execute(self):
         user = self.param_value('user')
-        enabled = self.param_value('enabled')
-        user.save_setting('botgaming_host', '1' if enabled else '0')
-        return self.reply('botgaming_host_updated', (user.render_name(), 'on' if enabled else 'off'))
+        game = ' '.join((self.param_val('game') or '').split())
+        if len(game) > 120 or any(ord(char) < 32 or 127 <= ord(char) <= 159 for char in game):
+            return self.err('botgaming_invalid_game')
+        user.save_setting('botgaming_host', game)
+        return self.reply('botgaming_host_updated', (user.render_name(), game or 'off'))
